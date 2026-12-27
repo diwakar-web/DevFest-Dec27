@@ -1,0 +1,141 @@
+package com.pitchpulse.ai.domain.model
+
+object SamplePitchPresets {
+    val personaSuggestions: List<Pair<String, String>> = listOf(
+        "Bakery owners (1-3 shops)" to "Independent bakery owners operating 1-3 storefronts",
+        "Coffee roasters" to "Specialty coffee roasters with wholesale accounts",
+        "Neighborhood grocers" to "Neighborhood grocers with fresh deli counters",
+    )
+
+    val bakerySampleInput = PitchInput(
+        startupIdea = "AI waste & demand forecasting assistant for independent neighborhood bakeries",
+        targetCustomer = "Independent bakery owners operating 1-3 storefronts",
+    )
+
+    fun createBakerySampleAnalysis(nowMs: Long = System.currentTimeMillis()): PitchAnalysis = PitchAnalysis(
+        id = "sample-bakery-ai",
+        title = "Neighborhood Bakery AI",
+        startupIdea = bakerySampleInput.startupIdea,
+        targetCustomer = bakerySampleInput.targetCustomer,
+        readinessScore = 78,
+        readinessVerdict = "VIABLE",
+        problem = "Independent bakeries lose 14-22% of daily pastry margin to end-of-day overproduction because 4:00 AM prep sheets rely on gut feel rather than sell-through patterns.",
+        solution = "Lightweight daily bake-sheet assistant combining POS sell-through history, local weather, and neighborhood event signals before dough mixing starts.",
+        targetCustomerInsight = "Owner-operators and head bakers running 1-3 neighborhood storefronts who want actionable tray counts without complex enterprise ERP setup.",
+        biggestRisk = "Many neighborhood bakeries ring up generic pastry buttons instead of item-level SKUs, starving demand forecasts of clean historical data.",
+        valuePropositionSummary = "Independent bakeries lose 14-22% of daily pastry margin to end-of-day overproduction. Pairing POS sell-through history with local weather and foot-traffic signals lets owners adjust 4:00 AM bake sheets before flour hits the mixer.",
+        strengths = listOf(
+            "Immediate ROI tied directly to daily ingredient waste reduction.",
+            "Tightly scoped ICP (1-3 storefronts) avoids enterprise sales cycles.",
+        ),
+        blindSpots = listOf(
+            "Many neighborhood bakeries track waste informally without POS SKU tags.",
+            "Head bakers may distrust black-box batch recommendations at 4:00 AM.",
+        ),
+        signals = SignalMetrics(
+            problemUrgency = 86,
+            icpClarity = 82,
+            willingnessToPay = 71,
+            executionRisk = 58,
+        ),
+        assumptions = listOf(
+            Assumption(
+                id = "a1",
+                orderNumber = 1,
+                title = "Owners trust AI bake-sheet quantities at 4:00 AM",
+                description = "Test immediately: Head bakers rely on intuition and weather feel. Validate whether showing confidence ranges and yesterday's sell-out time earns trust.",
+                category = AssumptionCategory.DESIRABILITY,
+                riskScore = 88,
+                uncertaintyScore = 84,
+                severityLabel = "Critical",
+            ),
+            Assumption(
+                id = "a2",
+                orderNumber = 2,
+                title = "POS SKU data is clean enough without manual entry",
+                description = "Test immediately: Many bakeries ring up generic \"Pastry $4\" buttons rather than item-level SKUs, weakening demand forecasting accuracy.",
+                category = AssumptionCategory.FEASIBILITY,
+                riskScore = 76,
+                uncertaintyScore = 68,
+                severityLabel = "Critical",
+            ),
+            Assumption(
+                id = "a3",
+                orderNumber = 3,
+                title = "Owners will pay $79/mo per storefront",
+                description = "Validate next: Compare $79/mo against current monthly ingredient waste cost and existing POS add-on spend.",
+                category = AssumptionCategory.VIABILITY,
+                riskScore = 72,
+                uncertaintyScore = 36,
+                severityLabel = "High",
+            ),
+            Assumption(
+                id = "a4",
+                orderNumber = 4,
+                title = "End-of-day waste logging takes under 90s",
+                description = "Defer / Watch: Closing staff rush to lock up; quick tray-tap logging must beat paper clipboards.",
+                category = AssumptionCategory.USABILITY,
+                riskScore = 34,
+                uncertaintyScore = 74,
+                severityLabel = "Medium",
+            ),
+            Assumption(
+                id = "a5",
+                orderNumber = 5,
+                title = "Square & Toast APIs cover 80% of target shops",
+                description = "Monitor: Confirm POS distribution during your first 10 customer discovery interviews.",
+                category = AssumptionCategory.FEASIBILITY,
+                riskScore = 26,
+                uncertaintyScore = 28,
+                severityLabel = "Low",
+            ),
+        ),
+        discoveryQuestions = listOf(
+            DiscoveryQuestion(
+                id = "q1",
+                orderNumber = 1,
+                question = "Walk me through the last time you had a full tray of unsold pastries at closing—what happened to them, and what did you change the next morning?",
+                whatItValidates = "Waste Baseline",
+                interviewTip = "Listen for exact tray counts and whether they adjust recipes or just donate leftovers.",
+                focusTag = "Past behavior",
+            ),
+            DiscoveryQuestion(
+                id = "q2",
+                orderNumber = 2,
+                question = "How did you decide how many croissants and sourdough loaves to prep for this past Saturday morning?",
+                whatItValidates = "Bake-Sheet Workflow",
+                interviewTip = "Note who owns the decision (owner vs. head baker) and what paper or POS screen they check.",
+                focusTag = "Past behavior",
+            ),
+            DiscoveryQuestion(
+                id = "q3",
+                orderNumber = 3,
+                question = "Can you show me how your cashier rings up individual pastries vs. custom boxes in your POS today?",
+                whatItValidates = "POS Data Quality",
+                interviewTip = "Tests Assumption #2: generic buttons mean SKU-level forecasting needs a workaround.",
+                focusTag = "Observation",
+            ),
+            DiscoveryQuestion(
+                id = "q4",
+                orderNumber = 4,
+                question = "Tell me about a rainy weekday or neighborhood event that caught your kitchen off guard—how did you handle it?",
+                whatItValidates = "External Shocks",
+                interviewTip = "Uncovers whether weather or local events actually drive meaningful demand swings.",
+                focusTag = "Past behavior",
+            ),
+            DiscoveryQuestion(
+                id = "q5",
+                orderNumber = 5,
+                question = "What software tools did you pay for in the last 12 months to manage inventory or staffing, and which ones did you cancel?",
+                whatItValidates = "Software Budget",
+                interviewTip = "Past spend reveals true willingness to pay far better than hypothetical pricing questions.",
+                focusTag = "Past spend",
+            ),
+        ),
+        founderNotes = "Target 8 neighborhood bakeries this Thursday morning. Confirm Square vs. Toast POS split first.",
+        approvalStatus = ApprovalStatus.PENDING_REVIEW,
+        syncStatus = SyncStatus.LOCAL_ONLY,
+        createdAtEpochMs = nowMs,
+        updatedAtEpochMs = nowMs,
+    )
+}

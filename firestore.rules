@@ -1,0 +1,21 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/pitches/{pitchId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.startupIdea is string
+        && request.resource.data.startupIdea.size() >= 20
+        && request.resource.data.startupIdea.size() <= 1000
+        && request.resource.data.targetCustomer is string
+        && request.resource.data.targetCustomer.size() >= 5
+        && request.resource.data.targetCustomer.size() <= 250
+        && request.resource.data.discoveryQuestions is list
+        && request.resource.data.discoveryQuestions.size() >= 1
+        && request.resource.data.discoveryQuestions.size() <= 5
+        && request.resource.data.approvalStatus in ['DRAFT', 'PENDING_REVIEW', 'APPROVED'];
+    }
+  }
+}
