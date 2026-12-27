@@ -1,3 +1,6 @@
+APP DEVELOPMENT USING GEMINI-
+
+
 Antigravity
 Stitch for ui design
 Firebase MCP
@@ -9,4 +12,48 @@ IDEA -> AGENT PLANNING -> DESIGN WITH STITCH(DESIGNER) -> APP DEV. -> FIREBASE(A
 MCP -- CONNECT THE EXTERNAL TOOLS WITH THE CODING PLATFORM(GPT OR ANYTHING)
 
 (KOTLIN)
+
+
+
+Google Cloud Platform -
+
+
+
+MONOLITHIC ARCHITECTURE - ONE COMMON SHARED DB (ONE FOR ALL)
+MICROSERVICE ARCHITECTURE - DIFFERENT API FOR DIFFERENT SERVICES(ONEFOR ONE)
+
+
+DOCKER - You build a Node.js application on your Windows laptop. Docker packages it so it can run on a Linux cloud server without dependency conflicts.
+
+KUBERNETES - Kubernetes is an open-source tool used to manage and control multiple application containers automatically. For example, suppose you build an e-commerce website like FitBox Sports using Node.js. Initially, 100 users visit your website, and your application runs in 2 containers. Suddenly, 10,000 users visit during a sale. Kubernetes can automatically increase the number of running containers to handle the extra traffic. If one container crashes, Kubernetes can restart it, and it can distribute incoming traffic across healthy containers. In simple words, Docker runs your application in containers, while Kubernetes manages those containers efficiently.
+
+KUBERNETES Cluster Architecture
+
+- Control Plane = Brain of Kubernetes.
+- Worker Nodes = Run applications.
+- Pod = Smallest deployable unit.
+- etcd = Stores cluster data.
+- Scheduler = Assigns Pods to Nodes.
+- Kubelet = Manages Pods on Worker Nodes.
+
+
+AUTOMATED CI/CD PIPELINE ON GCP
+
+AUTOSCALING : VPA, HPA AND KEDA
+
+Autoscaling is a Kubernetes feature that automatically adjusts application resources or the number of running Pods according to workload demand. For example, suppose your FitBox Sports website normally receives 100 users but suddenly receives 10,000 users during a sale. Kubernetes can automatically increase resources or create more Pods to handle the traffic.
+
+There are three important autoscaling approaches:
+
+1. HPA (Horizontal Pod Autoscaler)
+HPA automatically increases or decreases the number of Pods based on CPU usage, memory or other metrics.
+Example: Your website is running with 2 Pods. During a sale, CPU usage increases, so HPA scales the application to 8 Pods to handle more users. When traffic decreases, it reduces the Pods.
+
+2. VPA (Vertical Pod Autoscaler)
+VPA automatically increases or decreases the CPU and memory resources allocated to individual Pods.
+Example: Your Node.js application is running with 2 GB RAM, but its workload increases and it needs 4 GB RAM. VPA can recommend or adjust the memory allocation to meet the requirement.
+
+3. KEDA (Kubernetes Event-Driven Autoscaling)
+KEDA automatically scales applications based on events and external metrics, rather than relying only on CPU or memory.
+Example: Your FitBox Sports application receives 1,000 pending orders in a message queue. KEDA detects the growing queue and increases the number of Pods to process orders faster. When the queue becomes empty, it can scale the application down, even to zero in supported configurations.
 
